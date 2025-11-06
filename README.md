@@ -1,75 +1,102 @@
-# Web interface for gym_schedule
+# Room Availability Viewer
 
-This tiny app serves the room availability in the browser.
+This project shows **when a room is free or occupied** through a clean and simple web page.
 
-Quick start
+No coding knowledge is required to use it.
 
-1. Install dependencies (preferably in a virtualenv):
+---
 
-```markdown
-# Gym Schedule — Web UI
+## ✅ What this tool does
 
-This small project provides a browser-based view of room availability. It reuses
-the existing `reservation.py` helpers to fetch reservations, merge busy intervals,
-and compute free slots.
+- Opens a **webpage** automatically
+- Shows a **day timeline** with color‑coded time blocks
+- **Red** = Busy (reserved)
+- **Green** = Free (available)
+- Lists all free and busy periods in clear tables
+- **Read‑only** (this app does *not* create or change reservations)
 
-Prerequisites
-- Python 3.8+ (this repo was developed/tested with Python 3.12)
-- git (optional)
+---
 
-Quick start (recommended: use a virtual environment)
+## 🖥 Requirements
 
-```bash
-# create and activate a venv (macOS / Linux / zsh)
-python3 -m venv .venv
-source .venv/bin/activate
+You need **Python 3** installed.
 
-# install dependencies
-pip install -r requirements.txt
+To verify:
+```
+python3 --version
+```
 
-# start the web UI (the server will auto-open a browser when possible)
+If you see a version (ex: “3.10”), you're ready.
+
+You **must be connected** to one of the following:
+
+- **SIT / SRAS Wi‑Fi** (on site), or
+- **GlobalProtect VPN** (if working remotely)
+
+If the room schedule does not load, please check your network connection first.
+
+---
+
+## 🚀 How to start
+
+1. Download or open this project folder
+2. Open a terminal in the folder
+3. Run:
+
+```
 python3 web_reservation.py
 ```
 
-Open http://127.0.0.1:8000 in your browser if it doesn't open automatically.
-Use the date picker to change the displayed day. The timeline shows busy and free
-blocks; the right-hand panels list the free slots and current bookings.
-
-Files of interest
-- `web_reservation.py` — Flask-based web UI (timeline, lists, simple date picker).
-- `reservation.py` — core helpers: fetching JSON, parsing intervals, merging busy
-	intervals and computing free slots. This is used by both the GUI and the web UI.
-- `gui_reservation.py` — original Tkinter GUI (kept for reference). The web UI is
-	the recommended interface.
-
-Configuration notes
-- The room id and open/close times are defined in `reservation.py` as constants
-	(e.g. `ROOM_ID`, `OPEN_TIME`, `CLOSE_TIME`, `MIN_FREE_DURATION`). Edit there
-	if you need to view another room or change analysis hours.
-- To change the web server port, modify the `app.run(...)` call at the bottom of
-	`web_reservation.py`.
-
-Troubleshooting
-- Address already in use: stop the process using the port or change the port in
-	`web_reservation.py`.
-- Network / fetch errors: `reservation.fetch_json` calls the remote API. If the
-	remote endpoint is unreachable the web UI will show an error. Check your
-	network and any proxy/firewall settings.
-- Python syntax errors after edits: run
-
-```bash
-python3 -m py_compile *.py
-```
-
-and fix the reported file/line.
-
-Development notes
-- The timeline rendering is server-side (Jinja2). If you want a richer client
-	experience (drag to reserve, month calendar), consider adding a small JS
-	frontend and an API endpoint in `web_reservation.py`.
-
-License & contact
-- This is a small personal script; no license file is included. If you want me
-	to add a license or tests, tell me which one you prefer.
+After a few seconds, your browser should open automatically at:
 
 ```
+http://127.0.0.1:8000
+```
+
+If it doesn’t open, you can type that address manually.
+
+---
+
+## 🗓 Using the Web Page
+
+- Use the **date picker** to choose the day you want
+- The timeline shows the full day, from opening to closing hours
+- **Free** slots are highlighted clearly
+- A list of **free** and **busy** periods is shown on the right
+
+This helps answer the question:
+> *“When can I use the room?”*
+
+---
+
+## ⚙️ Where the schedule comes from
+
+This app reuses your existing reservation logic in:
+
+```
+reservation.py
+```
+
+That file controls:
+- Which room is displayed
+- The opening and closing time of the day
+- The minimum free duration considered “useful”
+
+If you don’t need to change these — **everything works as-is.**
+
+---
+
+## 🛠 Troubleshooting
+
+| Problem | What to do |
+|--------|-------------|
+| Browser didn’t open | Go to http://127.0.0.1:8000 manually |
+| Error about missing modules | Run: `pip install flask` |
+| Schedule appears empty | The room might have no reservations that day |
+| Internet needed? | Yes, only if your reservation data source is online |
+
+---
+
+## 👍 Notes
+
+- No data is modified — it only **displays** availability
